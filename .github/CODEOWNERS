@@ -1,0 +1,13 @@
+# Le chef relit tout par defaut
+*                   @SB-SOLUTIONS26
+
+# Les workflows et les hooks
+/.github/           @SB-SOLUTIONS26
+/.githooks/         @SB-SOLUTIONS26
+
+# Le code et les tests
+/gestion_notes/     @Christian23700 @mbaericpascal-boop
+/tests/             @Christian23700 @mbaericpascal-boop
+
+# La doc
+README.md           @Tafugodwin6-art
