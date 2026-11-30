@@ -1,4 +1,3 @@
-
 """Ligne de commande : python -m gestion_notes donnees/exemple.csv"""
 import argparse
 import sys
@@ -6,7 +5,7 @@ import sys
 from .classement import classer
 from .export import exporter_csv
 from .lecture import lire_csv
-from .notes import mention
+from .notes import admis, mention
 
 
 def main(argv=None):
@@ -33,7 +32,8 @@ def main(argv=None):
     lignes = classer(etudiants_valides)
 
     for rang, nom, moy in lignes:
-        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy)}")
+        statut = "Admis" if admis(moy) else "Ajourné"
+        print(f"{rang:>3}  {nom:<12} {moy:6.2f}  {mention(moy):<10}  {statut}")
 
     if args.export:
         exporter_csv(lignes, args.export)
