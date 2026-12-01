@@ -7,6 +7,20 @@ def test_moyenne_simple():
     assert moyenne([10, 12, 14]) == 12
 
 
+def test_moyenne_ponderee():
+    assert moyenne([10, 20], [1, 3]) == 17.5
+
+
+def test_moyenne_ponderee_longueurs_differentes():
+    with pytest.raises(ValueError):
+        moyenne([10, 20], [1])
+
+
+def test_moyenne_ponderee_somme_coefficients_nulle():
+    with pytest.raises(ValueError):
+        moyenne([10, 20], [0, 0])
+
+
 def test_mentions():
     assert mention(8) == "Ajourné"
     assert mention(11) == "Passable"
