@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+max_size=5242880
+key_pattern=$(printf 'BEGIN .*%s KEY' 'PRIVATE')
+
+git diff --cached --name-only --diff-filter=ACM | while IFS= read -r fichier; do
+  [ -z "$fichier" ] && continue
+
+  base_name=$(basename "$fichier")
+  case "$base_name" in
+    .env|.env.*)
+      echo "Erreur: fichier d'environnement interdit ($fichier)."
+      exit 1
+      ;;
+    *.pem|*.key|id_rsa|id_ed25519)
+      echo "Erreur: fichier de cle privee interdit ($fichier)."
+      exit 1
+      ;;
+  esac
+
+  if git show ":$fichier" | grep -q "$key_pattern"; then
+    echo "Erreur: cle privee detectee dans le contenu de ($fichier)."
+    exit 1
+  fi
+
+  size=$(git cat-file -s ":$fichier" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$max_size" ]; then
+    echo "Erreur: fichier trop volumineux ($fichier : plus de 5 Mo)."
+    exit 1
+  fi
+done
